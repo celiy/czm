@@ -17,5 +17,13 @@
     "Sandbox_GasolineDegradation.AffectGasPumps": "Gas pumps degrade",
     "Sandbox_GasolineDegradation.AffectGasPumps_tooltip": "Gasoline in gas station pumps degrades too. Has no effect when gas stations have infinite gas.",
     "Sandbox_GasolineDegradation.CheckIntervalMinutes": "Check interval (in-game minutes)",
-    "Sandbox_GasolineDegradation.CheckIntervalMinutes_tooltip": "How often loaded vehicles, gas pumps and floor items are updated. Does not change how fast gasoline degrades, only how often it is applied. Default 1 (every in-game minute); raise it if you notice slowdowns."
+    "Sandbox_GasolineDegradation.CheckIntervalMinutes_tooltip": "How often loaded vehicles, gas pumps and floor items are updated. Does not change how fast gasoline degrades, only how often it is applied. Default 1 (every in-game minute); raise it if you notice slowdowns.",
+    "Sandbox_GasolineDegradation.FuelStabilizer": "Fuel stabilizer",
+    "Sandbox_GasolineDegradation.FuelStabilizer_tooltip": "Adds fuel stabilizer bottles, found only in auto repair shops. Gasoline treated with it degrades slower. Turned off, it no longer spawns and the option to add it is hidden. Gasoline already treated stays treated.",
+    "Sandbox_GasolineDegradation.StabilizerMultiplier": "Stabilizer slows degradation by",
+    "Sandbox_GasolineDegradation.StabilizerMultiplier_tooltip": "Treated gasoline degrades this many times slower. Default 3: with the default 200 days, a full 10 L can keeps about 6.4 L after 3 months instead of 2.6 L, and about 1.6 L after a year.",
+    "Sandbox_GasolineDegradation.StabilizerLitersPerBottle": "Liters one bottle treats",
+    "Sandbox_GasolineDegradation.StabilizerLitersPerBottle_tooltip": "How many liters of gasoline one full bottle of stabilizer treats. Treating uses up stabilizer for the gasoline the gas can, barrel or tank holds at that moment.",
+    "Sandbox_GasolineDegradation.StabilizerPerShop": "Stabilizer bottles per shop",
+    "Sandbox_GasolineDegradation.StabilizerPerShop_tooltip": "Average number of fuel stabilizer bottles in each auto repair shop. Each shelf, counter, crate and tool cabinet of the shop rolls for it, so some shops have none and some have more. 0: it never spawns. Only loot filled from now on is affected."
 }

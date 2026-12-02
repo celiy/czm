@@ -1,0 +1,6 @@
+{
+    "Tooltip_GD_FuelStabilizer": "Coloque na gasolina de um galão, barril ou tanque de veículo para ela durar mais.",
+    "Tooltip_GD_TreatNeeds": "Trata %1 L de gasolina. Seu estabilizante trata %2 L.",
+    "Tooltip_GD_NotEnough": "Estabilizante insuficiente.",
+    "Tooltip_GD_Stabilized": "Tratada com estabilizante, estraga %1 vezes mais devagar. Misturar mais gasolina sem tratamento do que a tratada desfaz o tratamento."
+}

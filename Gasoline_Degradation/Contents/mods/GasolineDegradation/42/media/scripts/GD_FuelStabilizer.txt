@@ -1,0 +1,34 @@
+module GasolineDegradation
+{
+    imports
+    {
+        Base
+    }
+
+    /* A bottle of fuel stabilizer. Each bottle treats StabilizerLitersPerBottle
+       liters of gasoline (sandbox); the bar shows what is left. */
+    item FuelStabilizer
+    {
+        DisplayCategory = VehicleMaintenance,
+        ItemType = base:drainable,
+        Weight = 0.4,
+        Icon = GD_FuelStabilizer,
+        UseDelta = 0.01,
+        UseWhileEquipped = false,
+        Tooltip = Tooltip_GD_FuelStabilizer,
+        StaticModel = GD_FuelStabilizer,
+        WorldStaticModel = GD_FuelStabilizer,
+    }
+
+    /* The stabilizer bottle: the vanilla BBQ starter fluid bottle with its
+       own texture. Source file: Gasoline_Degradation/art/GD_FuelStabilizer.blend
+       The game ignores the FBX unit factor and uses the node scale. Blender
+       exported the node at 2.54 where the vanilla file has 1/12 (0.0833), so
+       the vanilla 0.15 becomes 0.15 * 0.0833 / 2.54 = 0.0049. */
+    model GD_FuelStabilizer
+    {
+        mesh = WorldItems/GD_FuelStabilizer,
+        texture = WorldItems/GD_FuelStabilizer,
+        scale = 0.0049,
+    }
+}

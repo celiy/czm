@@ -1,0 +1,6 @@
+{
+    "Tooltip_GD_FuelStabilizer": "Add it to the gasoline in a gas can, barrel or vehicle tank so it lasts longer.",
+    "Tooltip_GD_TreatNeeds": "Treats %1 L of gasoline. Your stabilizer treats %2 L.",
+    "Tooltip_GD_NotEnough": "Not enough stabilizer.",
+    "Tooltip_GD_Stabilized": "Treated with fuel stabilizer, it degrades %1 times slower. Mixing in more untreated gasoline than there is treated gasoline undoes it."
+}

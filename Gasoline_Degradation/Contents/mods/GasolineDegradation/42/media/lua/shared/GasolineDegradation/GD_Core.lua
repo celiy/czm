@@ -188,6 +188,40 @@ function GD.holderModData(container)
     return nil
 end
 
+----------------------------------------------------------------------------
+-- Fuel stabilizer
+--
+-- Gasoline treated with stabilizer degrades StabilizerMultiplier times
+-- slower. The mark (GD_stab) sits in the modData of whatever holds the
+-- gasoline: the item, the placed object or the vehicle part. It is cleared
+-- when that holder runs out of gasoline. When gasoline is poured from one
+-- holder into another, the receiver ends up treated only when at least half
+-- of what it holds afterwards was treated (GD_Stabilizer.lua). Existing
+-- saves have no mark, so nothing changes until a player treats something.
+----------------------------------------------------------------------------
+
+GD.STAB_KEY = "GD_stab"
+
+function GD.stabilizerEnabled()
+    return GD.options().FuelStabilizer ~= false
+end
+
+function GD.stabilizerMultiplier()
+    local m = GD.options().StabilizerMultiplier or 3
+    if m < 1 then return 1 end
+    return m
+end
+
+function GD.isTreated(md)
+    return md ~= nil and md[GD.STAB_KEY] == true
+end
+
+-- Treated gasoline counts time StabilizerMultiplier times slower.
+function GD.rateDivisor(md)
+    if GD.isTreated(md) then return GD.stabilizerMultiplier() end
+    return 1
+end
+
 --[[
     Decide the new gasoline amount for one object and update its stamp.
     md        : the object's modData table
@@ -221,7 +255,7 @@ function GD.computeNew(md, amount, minLiters, now, stampOnly, holderMd)
     md[GD.KEY] = now
     if amount <= minLiters then return nil end
 
-    local ratio = GD.decayFactor(now - from)
+    local ratio = GD.decayFactor((now - from) / GD.rateDivisor(md))
     if ratio >= 1 then return nil end
 
     local new = amount * ratio
@@ -238,10 +272,14 @@ function GD.processItem(item, now, stampOnly, holderMd, carried)
     -- The "or world item" getter also works for items lying on the floor,
     -- where the plain getter returns nothing.
     local fc = item:getFluidContainerFromSelfOrWorldItem()
-    if not fc or fc:isEmpty() then return end
+    if not fc then return end
 
-    local petrol = fc:getSpecificFluidAmount(Fluid.Petrol)
-    if petrol <= 0 then return end
+    local petrol = fc:isEmpty() and 0 or fc:getSpecificFluidAmount(Fluid.Petrol)
+    if petrol <= 0 then
+        -- Out of gasoline: the stabilizer mark goes with it.
+        if item:hasModData() then item:getModData()[GD.STAB_KEY] = nil end
+        return
+    end
 
     -- Gasoline carried by a player does not degrade: each carried item is
     -- touched every time it is processed, so its delay window keeps moving
@@ -296,6 +334,7 @@ function GD.processVehicle(vehicle, now)
         local part = vehicle:getPartByIndex(i)
         if part and part:isContainer() and part:getContainerContentType() == "Gasoline" then
             local amount = part:getContainerContentAmount()
+            if amount <= 0 then part:getModData()[GD.STAB_KEY] = nil end
             local new = GD.computeNew(part:getModData(), amount, GD.vehicleMin(), now, false, vehicle:getModData())
             if new then
                 part:setContainerContentAmount(new)
@@ -342,9 +381,12 @@ end
 -- These are filled by players, so a first sighting only stamps them.
 function GD.processWorldFluid(obj, now)
     local fc = obj:getFluidContainer()
-    if not fc or fc:isEmpty() then return end
-    local petrol = fc:getSpecificFluidAmount(Fluid.Petrol)
-    if petrol <= 0 then return end
+    if not fc then return end
+    local petrol = fc:isEmpty() and 0 or fc:getSpecificFluidAmount(Fluid.Petrol)
+    if petrol <= 0 then
+        if obj:hasModData() then obj:getModData()[GD.STAB_KEY] = nil end
+        return
+    end
 
     local new = GD.computeNew(obj:getModData(), petrol, GD.containerMin(), now, true, obj:getModData())
     if not new then return end

@@ -17,5 +17,13 @@
     "Sandbox_GasolineDegradation.AffectGasPumps": "Bombas de posto degradam",
     "Sandbox_GasolineDegradation.AffectGasPumps_tooltip": "A gasolina das bombas dos postos também degrada. Não tem efeito se os postos tiverem gasolina infinita.",
     "Sandbox_GasolineDegradation.CheckIntervalMinutes": "Intervalo de checagem (minutos no jogo)",
-    "Sandbox_GasolineDegradation.CheckIntervalMinutes_tooltip": "De quanto em quanto tempo os veículos, bombas e itens no chão carregados são atualizados. Não muda a velocidade da degradação, só a frequência em que ela é aplicada. Padrão 1 (todo minuto do jogo); aumente se notar lentidão."
+    "Sandbox_GasolineDegradation.CheckIntervalMinutes_tooltip": "De quanto em quanto tempo os veículos, bombas e itens no chão carregados são atualizados. Não muda a velocidade da degradação, só a frequência em que ela é aplicada. Padrão 1 (todo minuto do jogo); aumente se notar lentidão.",
+    "Sandbox_GasolineDegradation.FuelStabilizer": "Estabilizante de combustível",
+    "Sandbox_GasolineDegradation.FuelStabilizer_tooltip": "Adiciona frascos de estabilizante de combustível, encontrados só em oficinas mecânicas. Gasolina tratada com ele estraga mais devagar. Desligado, ele não aparece mais no loot e a opção de usar some. Gasolina já tratada continua tratada.",
+    "Sandbox_GasolineDegradation.StabilizerMultiplier": "Estabilizante deixa mais lento em",
+    "Sandbox_GasolineDegradation.StabilizerMultiplier_tooltip": "Gasolina tratada estraga esse número de vezes mais devagar. Padrão 3: com os 200 dias padrão, um galão cheio de 10 L fica com uns 6,4 L depois de 3 meses em vez de 2,6 L, e com uns 1,6 L depois de um ano.",
+    "Sandbox_GasolineDegradation.StabilizerLitersPerBottle": "Litros que um frasco trata",
+    "Sandbox_GasolineDegradation.StabilizerLitersPerBottle_tooltip": "Quantos litros de gasolina um frasco cheio de estabilizante trata. Tratar gasta estabilizante para a gasolina que o galão, barril ou tanque tem naquele momento.",
+    "Sandbox_GasolineDegradation.StabilizerPerShop": "Frascos de estabilizante por oficina",
+    "Sandbox_GasolineDegradation.StabilizerPerShop_tooltip": "Média de frascos de estabilizante em cada oficina mecânica. Cada prateleira, balcão, caixote e armário de ferramentas da oficina faz um sorteio, então algumas oficinas não têm nenhum e outras têm mais. 0: nunca aparece. Só afeta o loot gerado daqui em diante."
 }

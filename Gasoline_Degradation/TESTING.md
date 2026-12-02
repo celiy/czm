@@ -50,3 +50,22 @@ After playing, look for errors in `~/Zomboid/console.txt`:
 ```bash
 grep -nE "GasolineDegradation|GD_(Core|World|Client)" ~/Zomboid/console.txt | head -50
 ```
+
+## Fuel stabilizer (automated, `dev/run-autotest.sh`)
+
+| Suite | What it covers | Last result (2026-12-02) |
+|---|---|---|
+| `gd_stab` | Item, loot roll rules (mechanic only, never home garages, lockers or bins), treating a can, a rain barrel and a car tank through the timed action and the menus, 3 times slower decay, settling before treating, not enough / already treated / empty / water, bottles combined and used up, every vanilla action that moves gasoline (fluid transfer, pour into barrel, refuel, siphon, pump to can, pump to tank, cancelled halfway), the half rule, losing the mark when empty, inventory, world and vehicle menus, sandbox options | 74/74 |
+| `gd_stab_ki5` | KI5 M923 (one tank), M49A2C with the AM General Tanker Functionality add-on (gas tank plus an 850 L cargo tank), ISO tanker trailer (1000 L): one menu option per gasoline part, treated, slower decay, siphoned gas stays treated | 21/21 |
+| `gd_stab_loot` | 7 real auto repair shops refilled 40 times each: 1.1 to 1.7 bottles per shop, 1.42 on average; 3 home garages: none | 14/14 |
+| `gasoline` | The original degradation suite, as a regression | 33/33 |
+
+Run the KI5 suite with the Workshop mods active:
+
+```bash
+CZM_TEST_MODE=gd_stab_ki5 CZM_TEST_MODS=GasolineDegradation CZM_TEST_EXTERNAL=damnlib,78amgeneralM35A2,78amgeneralM49A2C,78amgeneralM50A3,AMGeneralTankerFunctionality,83amgeneralM923,isoContainers dev/run-autotest.sh
+```
+
+Test gotchas: a zombie biting the test player cancels timed actions, and a player carrying many full cans moves almost no gasoline (vanilla limits transfers by free carry weight), so the suite removes nearby zombies and clears its cans between cases.
+
+Not covered: multiplayer, removing the mod from a save that holds bottles (the game drops items of a missing mod).

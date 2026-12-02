@@ -29,6 +29,10 @@ Gasoline decays continuously: every day each container loses the same share of w
 | Delay length (days) | 14 | Days after the last interaction before degradation resumes (interacting again restarts it) |
 | Gas pumps degrade | yes | No effect with infinite gas |
 | Check interval | 1 min | How often it is applied, not how fast it degrades |
+| Fuel stabilizer | yes | Stabilizer bottles spawn and can be used. Off: no new loot, no option, treated gas stays treated |
+| Stabilizer slows degradation by | 3 | Treated gasoline counts time this many times slower |
+| Liters one bottle treats | 200 | Treating uses stabilizer for the liters the holder has at that moment |
+| Stabilizer bottles per shop | 1.5 | Average bottles per auto repair shop; each shop shelf rolls for it |
 
 ## How it works
 
@@ -55,10 +59,20 @@ What counts as an interaction:
 
 Gasoline you carry (inventory and bags) does not degrade at all while carried. Every carried can is "touched" every 10 game minutes, so it keeps the same delay after you put it down, and then degrades normally. A can lying in a container follows the later of the container's and its own delay.
 
+## Fuel stabilizer
+
+Item `GasolineDegradation.FuelStabilizer`, a drainable bottle with 100 uses. It spawns only in rooms named `mechanic` (`GD_Loot.lua`, on `OnFillContainer`). The vanilla tables were not used: the game points the `garage` room at the mechanic table, and most `garage` rooms are home garages (406 of the 510 buildings with one have bedrooms or kitchens), and the shop tool list only reaches a few shelves. When a shelf, counter, crate, box or tool cabinet of a mechanic room is filled, it rolls `StabilizerPerShop / eligible containers in that shop`, so shops of any size average about the same. Nothing is guaranteed.
+
+Right click a gas can or any item with gasoline, a placed object with a fluid container (barrels), or a vehicle (context menu and radial menu, one entry per part whose container holds `Gasoline`, so modded vehicles and extra tanks work) and pick **Add Fuel Stabilizer**. The action (`GDAddStabilizer`) settles the holder at the plain rate, uses stabilizer for the liters it holds now, and sets `GD_stab` in the holder's modData. From then on `computeNew` divides the elapsed time by the multiplier.
+
+When gasoline moves between holders, the vanilla actions are wrapped (`GD_Stabilizer.lua`): `ISFluidTransferAction`, `ISAddFluidFromItemAction`, `ISAddGasolineToVehicle`, `ISTakeGasolineFromVehicle`, `ISRefuelFromGasPump` and `ISTakeFuel`. At the start both sides are settled and the receiver's amount and mark are noted. At the end (finished or cancelled) the receiver is treated only when at least half of what it holds was treated: treated into empty stays treated, a top-up does not undo a treated barrel, and the last half liter of a treated can does not treat a full refill. Pump gasoline is never treated. A holder that runs dry loses its mark, and gasoline poured into an empty holder starts its clock at that moment.
+
+Picking up a barrel empties it in vanilla, so the mark does not need to travel with the barrel item.
+
 ## Adding or removing mid-save
 
 - **Adding:** the clock starts the day the mod first runs in the save (stored in global mod data), so nothing is retroactively degraded. In a new game that day is ~0.
-- **Removing:** the save keeps working. Only tiny unused modData keys (`GD_t`, `GD_frac`) remain, and the mod's sandbox values stay in the save file, all harmless. Gasoline already lost is not restored.
+- **Removing:** the save keeps working. Only tiny unused modData keys (`GD_t`, `GD_acc`, `GD_frac`, `GD_stab`) remain, stabilizer bottles disappear from inventories, and the mod's sandbox values stay in the save file, all harmless. Gasoline already lost is not restored.
 
 ## Testing locally
 
@@ -66,6 +80,5 @@ See [TESTING.md](TESTING.md). Set `GD.DEBUG = true` in `GD_Core.lua` for logs.
 
 ## Known limitations
 
-- Only logic and syntax tested so far; in-game testing pending.
 - Multiplayer is experimental: the server handles vehicles, pumps, new loot and inventories, but there is no loot window on the server, so old containers only update through the other paths.
 - The delay from opening containers needs the loot window, so in multiplayer only vehicle and pump interactions count.
